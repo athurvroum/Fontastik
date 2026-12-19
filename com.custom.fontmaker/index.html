@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fontastik!</title>
+  <link rel="stylesheet" href="./css/style.css?v=3.14.0" />
+</head>
+<body>
+
+  <!-- FICHIERS CACHES (HORS DROPZONES) -->
+  <input type="file" id="fontFileInput" accept=".otf,.ttf" style="display:none;" />
+  <input type="file" id="svgFileInput" accept=".svg" multiple style="display:none;" />
+
+  <!-- BARRE DE NAVIGATION BENTO DARK MODE + LOGO FONTASTIK -->
+  <header class="bento-nav">
+    <div class="nav-left">
+      <div class="bento-brand" title="Fontastik! — Créateur de polices OpenType">
+        <svg class="brand-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.69 244.88" role="img" aria-label="Fontastik!">
+          <g>
+              <path d="M46.36,122.44V16.65h16.84V0h56.02v16.65h17.03v23.47h-22.52v-16.46h-45.04v25.92h33.88v23.28h-33.88v49.58H46.36Z" fill="currentColor"/>
+              <path d="M147.79,122.44v-16.28h-16.84v-56.58h16.84v-16.46h56.02v16.46h17.03v56.58h-17.03v16.28H147.79ZM153.28,98.97h45.04v-42.39h-45.04V98.97Z" fill="currentColor"/>
+              <path d="M234.46,122.44V33.12h72.86v16.46h17.03v72.86h-22.52V56.58h-45.04v65.86H234.46Z" fill="currentColor"/>
+              <path d="M363.9,122.44v-16.47h-16.65v-49.39h-16.85v-23.46h16.85V0h22.33v33.12h50.71v23.46h-50.71v42.39h45.23v-16.46h22.52v23.65h-17.04v16.28H363.9Z" fill="currentColor"/>
+            </g>
+            <g>
+              <path d="M0,244.88v-89.33h16.84v-16.46h16.66v-16.65h22.7v16.65h16.66v16.46h17.03v89.33h-22.52v-32.93H22.33v32.93H0ZM22.33,188.29h45.04v-25.73h-16.84v-16.47h-11.36v16.47h-16.84V188.29Z" fill="currentColor"/>
+              <g>
+                <path d="M97.84,244.88v-23.47h67.37v-9.46h-50.53v-16.66h-16.84v-23.27h16.84v-16.47h73.05v23.47h-67.56v9.27h50.52v16.66h17.04v23.65h-17.04v16.28H97.84Z" fill="currentColor"/>
+                <path d="M234.84,244.88v-16.47h-16.65v-49.39h-16.84v-23.47h16.84v-33.11h22.33v33.11h50.72v23.47h-50.72v42.39h45.23v-16.46h22.52v23.65h-17.03v16.28H234.84Z" fill="currentColor"/>
+                <path d="M321.89,146.09v-23.65h22.33v23.65H321.89ZM321.89,244.88v-89.33h22.33v89.33H321.89Z" fill="currentColor"/>
+                <path d="M357.85,244.88v-122.44h22.33v65.85h11.16v-16.27h33.88v-16.47h22.52v23.47h-17.04v16.27h-33.68v9.66h33.68v16.46h17.04v23.47h-22.52v-16.47h-33.88v-16.46h-11.16v32.93H357.85Z" fill="currentColor"/>
+                <path d="M461.36,211.95v-89.51h22.33v89.51H461.36ZM461.36,244.88v-23.47h22.33v23.47H461.36Z" fill="currentColor"/>
+              </g>
+            </g>
+        </svg>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-font-title" title="Cliquez pour renommer votre police exportée à tout moment">
+        <input type="text" id="familyNameInput" value="Une typo Fontastik !" placeholder="Nom de votre typo" spellcheck="false" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button id="blankFontBtn" class="pill-action pill-import-cta" title="Repartir sur une nouvelle police vierge (1000 UPM)">
+        <span>Créer une font</span>
+      </button>
+      <div id="fontDropzone" class="pill-action pill-import-cta" title="Charger ou glisser une police .OTF / .TTF existante">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+          <path d="M8 10.5V2.5M8 2.5L4.8 5.7M8 2.5L11.2 5.7M2.5 10.5V12.5C2.5 13.05 2.95 13.5 3.5 13.5H12.5C13.05 13.5 13.5 13.05 13.5 12.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Importer .OTF</span>
+      </div>
+      <button id="exportOtfBtn" class="pill-action pill-export-cta" title="Compiler et enregistrer votre fichier .OTF">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+          <path d="M8 2.5V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3M2.5 10.5V12.5C2.5 13.05 2.95 13.5 3.5 13.5H12.5C13.05 13.5 13.5 13.05 13.5 12.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Exporter .OTF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ALERTE D'ERREUR UNIQUEMENT (MASQUEE PAR DEFAUT) -->
+  <div id="statusBarWrap" class="bento-statusbar">
+    <span id="statusMsg"></span>
+  </div>
+
+  <!-- GRILLE BENTO DARK MODE (4 BLOCS) -->
+  <main class="bento-grid">
+
+    <!-- BLOC 1 : TAILLE & CALIBRAGE (SPACIEUX & SELECTION MULTIPLE MAJ+CLIC) -->
+    <section class="bento-card card-studio area-studio">
+      <div class="card-top compact">
+        <div class="studio-title-row">
+          <span class="bento-eyebrow">TAILLE &amp; CALIBRAGE</span>
+        </div>
+        <button id="restoreGlyphBtn" class="pill-restore" disabled title="Annuler les modifications sur la sélection">
+          ↺ Réinitialiser
+        </button>
+      </div>
+
+      <!-- SCENE VISUELLE INTERACTIVE -->
+      <div class="studio-canvas-box">
+        <div class="canvas-gesture-tag">Glisser ⤡ = taille • Glisser lettre = hauteur</div>
+        <canvas id="inspectorCanvas" width="420" height="192"></canvas>
+        <div class="studio-caption">
+          <span id="inspectorMetricsLabel">Sélectionnez ou capturez une lettre</span>
+        </div>
+      </div>
+
+      <!-- DOCK DE REGLAGE INTUITIF EN 3 LIGNES CLAIRES -->
+      <div class="calibrage-dock">
+
+        <!-- 1. CALIBRAGE EN 1 CLIC -->
+        <div class="preset-segment">
+          <button id="matchCapBtn" class="seg-btn" disabled title="Mettre à la hauteur d'une majuscule (H)">Majuscule (H)</button>
+          <button id="matchXBtn" class="seg-btn" disabled title="Mettre à la hauteur d'une minuscule (x)">Minuscule (x)</button>
+          <button id="snapBaselineBtn" class="seg-btn" disabled title="Poser la lettre pile sur la ligne d'écriture (Y = 0)">Sur la ligne</button>
+        </div>
+
+        <!-- 2. TAILLE (- / CURSEUR / +) -->
+        <div class="scale-control-box">
+          <div class="scale-header">
+            <span class="dock-label">Taille</span>
+            <div class="scale-value-pill">
+              <input type="number" id="glyphScaleNum" min="5" max="500" step="0.5" value="100" disabled />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="scale-bar-row">
+            <button type="button" class="step-circle-btn" data-scale-nudge="-5" disabled title="Réduire de 5%">−</button>
+            <input type="range" id="glyphScaleRange" min="15" max="300" step="0.5" value="100" disabled />
+            <button type="button" class="step-circle-btn" data-scale-nudge="5" disabled title="Agrandir de 5%">+</button>
+          </div>
+        </div>
+
+        <!-- 3. MARGES GAUCHE & DROITE (VALEUR EDITABLE + SLIDER COMME LA TAILLE) -->
+        <div class="margins-duo">
+          <div class="margin-control-box" title="Espace à gauche de la lettre : glissez le curseur ou tapez une valeur">
+            <div class="scale-header">
+              <label class="dock-label" for="glyphLsbNum">Marge G.</label>
+              <div class="scale-value-pill">
+                <input type="number" id="glyphLsbNum" class="metric-num-input" step="1" value="48" disabled />
+                <span>u</span>
+              </div>
+            </div>
+            <input type="range" id="glyphLsbRange" class="dock-range" min="-150" max="350" step="1" value="48" disabled />
+          </div>
+
+          <div class="margin-control-box" title="Espace à droite de la lettre : glissez le curseur ou tapez une valeur">
+            <div class="scale-header">
+              <label class="dock-label" for="glyphRsbNum">Marge D.</label>
+              <div class="scale-value-pill">
+                <input type="number" id="glyphRsbNum" class="metric-num-input" step="1" value="48" disabled />
+                <span>u</span>
+              </div>
+            </div>
+            <input type="range" id="glyphRsbRange" class="dock-range" min="-150" max="350" step="1" value="48" disabled />
+          </div>
+        </div>
+
+        <!-- 4. POSITION VERTICALE (Y) -->
+        <div class="y-offset-bar" title="Monter (+) ou descendre (−) la lettre par rapport à la ligne d'écriture">
+          <label class="dock-label" for="glyphYMinNum">Position verticale (Monter / Y)</label>
+          <div class="scale-value-pill">
+            <input type="number" id="glyphYMinNum" class="metric-num-input" step="5" value="0" disabled />
+            <span>u</span>
+          </div>
+        </div>
+
+      </div>
+
+
+    </section>
+
+    <!-- BLOC 3 : GRILLE COMPLETE DE TOUS LES GLYPHES (DARK BENTO) -->
+    <section class="bento-card card-library glyph-library-card area-library">
+      <div class="card-top compact">
+        <div class="library-heading-wrap">
+          <span class="bento-eyebrow">TOUS LES GLYPHES (<span id="glyphTotalCount">0</span>)</span>
+        </div>
+        <div class="library-top-controls">
+          <button id="toggleMaxGridBtn" class="pill-expand" title="Basculer la grille en plein panneau">Grille complète</button>
+        </div>
+      </div>
+
+      <div id="categoryPills" class="bento-pills">
+        <button class="pill-btn active" data-cat="all">Tous</button>
+        <button class="pill-btn" data-cat="modified" id="pillModified">Modifiés (0)</button>
+        <button class="pill-btn" data-cat="upper">A–Z</button>
+        <button class="pill-btn" data-cat="lower">a–z</button>
+        <button class="pill-btn" data-cat="digits">0–9</button>
+        <button class="pill-btn" data-cat="accents">Accents</button>
+        <button class="pill-btn" data-cat="symbols">Symboles</button>
+      </div>
+
+      <div class="library-search-bar">
+        <input type="text" id="glyphSearchInput" placeholder="Rechercher une lettre, U+00E9..." spellcheck="false" />
+        <div class="mini-slider" title="Taille des vignettes">
+          <span>Zoom</span>
+          <input type="range" id="gridZoomRange" min="54" max="135" value="72" />
+        </div>
+      </div>
+
+      <div id="glyphGridScroll" class="glyph-grid-scroll">
+        <div id="glyphGrid" class="glyph-grid"></div>
+        <button id="loadMoreGlyphsBtn" class="pill-action pill-surface load-more-btn" style="display:none;">
+          Afficher plus...
+        </button>
+      </div>
+    </section>
+
+    <!-- BLOC 4 : APERCU TEXTE EN DIRECT -->
+    <section class="bento-card card-preview area-preview">
+      <div class="card-top compact">
+        <span class="bento-eyebrow">APERÇU EN DIRECT</span>
+        <div class="mini-slider">
+          <span>Aa</span>
+          <input type="range" id="previewSizeRange" min="16" max="68" value="26" />
+        </div>
+      </div>
+      <div id="previewBox" contenteditable="true" spellcheck="false">Voix ambiguë d’un cœur qui, au zéphyr, préfère les jattes de kiwis.</div>
+    </section>
+
+  </main>
+
+  <!-- MODALE BENTO D'EXPORT : CHOIX GRAISSES SUPPLEMENTAIRES OU BASE SEULE -->
+  <div id="exportModalOverlay" class="export-modal-overlay" aria-hidden="true">
+    <div class="export-modal-card" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+      <div class="card-top compact">
+        <span class="bento-eyebrow">EXPORT .OTF</span>
+        <button id="closeExportModalBtn" type="button" class="modal-close-btn" title="Annuler">✕</button>
+      </div>
+
+      <h2 id="exportModalTitle" class="export-modal-title">
+        Créer d’autres graisses en plus de la font de base ?
+      </h2>
+
+      <!-- ETAPE 1 : CHOIX DIRECT OUI / NON -->
+      <div id="exportStepAsk" class="export-ask-actions">
+        <button id="exportBaseOnlyBtn" type="button" class="pill-action pill-import-cta export-choice-btn">
+          <span>Non, font de base seule</span>
+        </button>
+        <button id="chooseExtraStylesBtn" type="button" class="pill-action pill-export-cta export-choice-btn">
+          <span>Oui, choisir…</span>
+        </button>
+      </div>
+
+      <!-- ETAPE 2 : CASES A COCHER SI "OUI" -->
+      <div id="exportStepChecklist" class="export-checklist-panel" style="display:none;">
+        <div class="base-included-row">
+          <span class="base-check-badge">✓</span>
+          <span>Font de base (Regular) incluse</span>
+        </div>
+
+        <div class="variant-checks-list">
+          <label class="variant-check-tile" for="chkExportLight">
+            <div class="variant-check-left">
+              <input type="checkbox" id="chkExportLight" value="light" checked />
+              <span class="variant-name sample-light">Light</span>
+            </div>
+            <span class="variant-desc">Plus fin</span>
+          </label>
+
+          <label class="variant-check-tile" for="chkExportBold">
+            <div class="variant-check-left">
+              <input type="checkbox" id="chkExportBold" value="bold" checked />
+              <span class="variant-name sample-bold">Bold</span>
+            </div>
+            <span class="variant-desc">Plus gras</span>
+          </label>
+
+          <label class="variant-check-tile" for="chkExportItalic">
+            <div class="variant-check-left">
+              <input type="checkbox" id="chkExportItalic" value="italic" checked />
+              <span class="variant-name sample-italic">Italique</span>
+            </div>
+            <span class="variant-desc">Incliné 11°</span>
+          </label>
+        </div>
+
+        <div class="export-modal-footer">
+          <button id="backToBaseExportBtn" type="button" class="pill-action pill-surface">
+            <span>Non, base seule</span>
+          </button>
+          <button id="confirmVariantsExportBtn" type="button" class="pill-action pill-export-cta">
+            <span id="confirmVariantsLabel">Exporter (4 fichiers)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/CSInterface.js?v=3.0.0"></script>
+  <script src="./js/main.js?v=3.13.0"></script>
+</body>
+</html>
